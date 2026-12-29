@@ -1,0 +1,16 @@
+export function notFoundHandler(req, res) {
+  res.status(404).json({
+    error: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
+}
+
+// Express requires all 4 parameters to recognize an error-handling middleware.
+// eslint-disable-next-line no-unused-vars
+export function errorHandler(err, req, res, next) {
+  const statusCode = err.statusCode || 500;
+  console.error("Server error:", err);
+
+  res.status(statusCode).json({
+    error: statusCode >= 500 ? "Internal server error" : err.message,
+  });
+}
